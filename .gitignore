@@ -1,0 +1,13 @@
+# Local secrets and runtime state: never commit
+.env
+.env.*
+!.env.example
+data/
+
+# Python and OS artefacts
+__pycache__/
+*.pyc
+.venv/
+venv/
+.DS_Store
+*.tmp

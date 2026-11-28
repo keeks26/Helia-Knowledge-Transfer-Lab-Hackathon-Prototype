@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Knowledge Transfer Control Plane</title>
+  <link rel="stylesheet" href="/styles.css?v=control-plane-9">
+</head>
+<body>
+  <canvas id="space"></canvas>
+  <section id="login-view" class="login-view">
+    <div class="login-card">
+      <p class="eyebrow">HELAbA / INTERNAL CONTROL PLANE</p>
+      <h1>Preserve expertise.<br><em>Keep it usable.</em></h1>
+      <p class="login-copy">Choose a prototype persona. In production, this screen is replaced by Helaba SSO/OIDC and the permissions come from the internal directory.</p>
+      <div id="persona-list" class="persona-list"><div class="empty">Loading internal directory…</div></div>
+      <div id="login-error" class="login-error"></div>
+    </div>
+  </section>
+
+  <main id="app-shell" class="app-shell" hidden>
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-mark">◈</span><span>Knowledge<br><b>Transfer</b></span></div>
+      <div class="workspace-label">WORKSPACE</div>
+      <nav id="nav-list" class="nav-list"></nav>
+      <div class="sidebar-bottom">
+        <div class="system-status"><span class="status-dot"></span><span id="sidebar-status">connected</span></div>
+        <button id="logout-btn" class="sidebar-action">↪ Switch persona</button>
+      </div>
+    </aside>
+
+    <section class="main-area">
+      <header class="topbar">
+        <div><span class="eyebrow" id="page-kicker">CONTROL PLANE</span><h2 id="page-title">Chat with Helia</h2></div>
+        <div class="top-actions"><span id="session-persona" class="persona-chip">internal session</span></div>
+      </header>
+
+      <section id="page-chat" class="page" data-page="chat">
+        <div class="page-intro"><div><span class="kicker">KNOWLEDGE BASE</span><h1>Ask the organization.</h1><p>Answers use the approved MaRisk corpus. Attach a temporary file with <b>+</b> when you need context that must not enter company memory.</p></div><div class="intro-mark">◌</div></div>
+        <div class="chat-layout"><div id="chat-messages" class="chat-stream"><div class="message assistant"><span class="message-label">HELIA</span><p>Hey, I'm Helia. Ask me about anything, or tell me what you are working on today.</p></div></div><div class="chat-composer"><div class="attach-row"><button id="chat-attach" class="round-button">＋</button><input id="chat-file" type="file" multiple hidden><span id="chat-upload-status">Temporary session context · not training</span></div><textarea id="chat-input" placeholder="Ask a question…"></textarea><button id="chat-send" class="primary-button">Send <span>↗</span></button></div></div>
+      </section>
+      <section id="page-history" class="page" data-page="history" hidden>
+        <div class="page-intro"><div><span class="kicker">CONVERSATION MEMORY</span><h1>Chat history.</h1><p>Review what was said in this session. The history is separate from approved company knowledge.</p></div><button id="history-refresh" class="primary-button">↻ Refresh</button></div>
+        <div id="history-list" class="history-list"><div class="empty">No messages in this session yet.</div></div>
+      </section>
+      <section id="page-trace" class="page" data-page="trace" hidden>
+        <div class="page-intro"><div><span class="kicker">WHY THIS ANSWER</span><h1>Trace & evidence.</h1><p>See the interview state, agent tasks, claims, and safeguards behind the session.</p></div><button id="trace-refresh" class="primary-button">↻ Refresh</button></div>
+        <div id="trace-summary" class="trace-grid"><div class="info-card"><span class="kicker">TRACE</span><h3>Nothing loaded</h3></div></div>
+        <div id="trace-list" class="review-list"></div>
+      </section>
+
+      <section id="page-interview" class="page" data-page="interview" hidden>
+        <div class="page-intro"><div><span class="kicker">KNOWLEDGE CAPTURE</span><h1>Interview the expert.</h1><p>The interviewer probes gaps; the judge checks evidence; the extractor preserves quote-backed knowledge; coverage finds what a learner still needs.</p></div><div class="intro-mark">◎</div></div>
+        <div class="interview-layout"><div class="interview-card"><div class="interview-meta"><span class="live-badge">● LIVE SESSION</span><span id="interview-persona">expert persona</span></div><div id="interview-messages" class="chat-stream"><div class="message assistant"><span class="message-label">INTERVIEWER / WELCOME</span><p id="interview-welcome">Hi — thank you for making the time to speak with us. Your experience is very valuable, and we want to preserve the practical knowledge that future colleagues will need. Let me know when you are ready to start!</p></div></div><div class="chat-composer"><div class="attach-row"><button id="interview-attach" class="round-button">＋</button><input id="interview-file" type="file" multiple hidden><span id="interview-upload-status">Temporary context · not training</span></div><textarea id="interview-input" placeholder="Reply naturally — for example, “Yes, let’s start.”"></textarea><button id="interview-send" class="primary-button">Reply <span>↗</span></button></div></div><div class="signal-stack"><div id="interview-pipeline-status" class="pipeline-status">Ready · no pipeline run yet</div><div class="signal-panel"><span class="kicker">JUDGE</span><h3>Evidence and value</h3><div id="judge-result">No answer judged yet.</div></div><div class="signal-panel"><span class="kicker">EXTRACTOR</span><h3>Knowledge units</h3><div id="extractor-result">No units extracted yet.</div></div><div class="signal-panel"><span class="kicker">COVERAGE</span><div class="coverage-line"><b id="coverage-percent">0%</b><div class="progress"><span id="coverage-bar"></span></div></div><div id="coverage-items"></div></div></div></div>
+      </section>
+      <section id="page-studio" class="page" data-page="studio" hidden>
+        <div class="page-intro"><div><span class="kicker">LEARNING OUTPUT STUDIO</span><h1>Make knowledge memorable.</h1><p>Pick a format and say what it should cover. Helia creates it from the experts' interview knowledge and the MaRisk sources, in the format you picked: a PowerPoint, a recording, a PDF, or something to play right here.</p></div><div class="intro-mark">✧</div></div>
+        <div class="output-grid">
+          <button class="output-card" data-output="text_lesson"><span>▤</span><strong>Text lesson</strong><small>PDF lesson with citations</small></button>
+          <button class="output-card selected" data-output="slides"><span>▥</span><strong>Slides + notes</strong><small>PowerPoint with speaker notes</small></button>
+          <button class="output-card" data-output="audio_lesson"><span>◉</span><strong>Audio lesson</strong><small>Narrated recording (.m4a on Mac, .mp3 on Linux)</small></button>
+          <button class="output-card" data-output="video_storyboard"><span>▷</span><strong>Video storyboard</strong><small>Not available yet</small></button>
+          <button class="output-card" data-output="podcast"><span>◌</span><strong>Podcast</strong><small>Two-voice recording: host and expert</small></button>
+          <button class="output-card" data-output="quiz"><span>?</span><strong>Quiz</strong><small>Playable here, with feedback and score</small></button>
+          <button class="output-card" data-output="branching_scenario"><span>⑂</span><strong>Branching scenario</strong><small>Playable decisions and consequences</small></button>
+          <button class="output-card" data-output="knowledge_game"><span>✦</span><strong>Knowledge game</strong><small>Playable rounds, hints, and points</small></button>
+          <button class="output-card" data-output="adaptive_path"><span>↗</span><strong>Adaptive path</strong><small>PDF learning path with pass thresholds</small></button>
+        </div>
+        <form id="output-form" class="task-form"><label>What should it cover?<textarea id="output-input" required placeholder="e.g. Create slides based on what you know about the risk inventory"></textarea></label><button id="output-create" class="primary-button" type="submit">Create</button><span id="output-status" class="form-status"></span></form>
+        <article id="output-result" class="output-result" hidden></article>
+      </section>
+
+      <section id="page-skills" class="page" data-page="skills" hidden>
+        <div class="page-intro"><div><span class="kicker">PROMPT OPERATING SYSTEM</span><h1>Skills library.</h1><p>Skills are versioned instruction sets that teach an agent how to behave. Bundled skills come from the project; custom skills can be added here.</p></div><button id="new-skill" class="primary-button">＋ New skill</button></div>
+        <div class="split-layout"><div id="skills-list" class="resource-list"></div><form id="skill-form" class="editor-card"><input id="skill-id" type="hidden"><label>Name<input id="skill-name" required placeholder="e.g. MaRisk validity checker"></label><label>Description<input id="skill-description" placeholder="What this skill is for"></label><label>Instructions<textarea id="skill-content" required placeholder="Write the agent instructions…"></textarea></label><label class="check-row"><input id="skill-enabled" type="checkbox" checked> Enabled</label><button class="primary-button" type="submit">Save skill</button><span id="skill-status" class="form-status"></span></form></div>
+      </section>
+
+      <section id="page-agents" class="page" data-page="agents" hidden>
+        <div class="page-intro"><div><span class="kicker">AGENTS</span><h1>Agent control.</h1><p>The built-in agents run the expert interview and knowledge retrieval. Create your own agent for a specific process: it answers from the experts' interview knowledge and the MaRisk sources.</p></div></div>
+        <div id="agents-list" class="agent-grid"></div>
+        <section id="agent-chat" class="agent-chat" hidden><div class="interview-meta"><span id="agent-chat-name" class="live-badge"></span><button id="agent-chat-close" type="button" class="small-button">Close</button></div><div id="agent-chat-messages" class="chat-stream"></div><div class="chat-composer"><textarea id="agent-chat-input" placeholder="Ask the agent…"></textarea><button id="agent-chat-send" class="primary-button">Send</button></div></section>
+        <form id="agent-form" class="task-form editor-card"><h3>Create an agent</h3><label>Name<input id="agent-name" required placeholder="e.g. Risk inventory onboarding guide"></label><label>Short description<input id="agent-description" required placeholder="What the agent is for, in one sentence"></label><label>What should it do?<textarea id="agent-request" required placeholder="I want to create an agent for …"></textarea></label><button id="agent-create" class="primary-button" type="submit">Create agent</button><span id="agent-status" class="form-status"></span></form>
+      </section>
+
+      <section id="page-people" class="page" data-page="people" hidden>
+        <div class="page-intro"><div><span class="kicker">INTERNAL DIRECTORY</span><h1>People & personas.</h1><p>Add expert interviewees and basic users. Persona files guide the interview without becoming a user rating.</p></div></div>
+        <div class="split-layout"><div id="people-list" class="resource-list"></div><form id="person-form" class="editor-card"><label>Name<input id="person-name" required placeholder="Full name"></label><label>Title<input id="person-title" placeholder="Role or learner title"></label><label>Department<input id="person-organization" placeholder="e.g. Group Risk Controlling"></label><label>Access<select id="person-expert"><option value="false">Basic user · ask + learning studio</option><option value="true">Expert · interview + ask + administration</option></select></label><label>Expertise<textarea id="person-expertise" placeholder="For experts: risk inventory, operational risk…"></textarea></label><label>Persona file / context<textarea id="person-file" placeholder="Paste persona context or a short persona profile…"></textarea></label><button class="primary-button" type="submit">Add person</button><span id="person-status" class="form-status"></span></form></div>
+      </section>
+
+      <section id="page-session" class="page" data-page="session" hidden>
+        <div class="page-intro"><div><span class="kicker">ACCESS AND DATA BOUNDARIES</span><h1>Session & access.</h1><p>Prototype identity, permissions, and temporary-file policy.</p></div></div><div class="session-grid"><div class="info-card"><span class="kicker">CURRENT PERSONA</span><h3 id="session-name">—</h3><p id="session-details">—</p></div><div class="info-card"><span class="kicker">UPLOAD POLICY</span><h3>Temporary by default</h3><p>Files attached with + are held only for this session, are not written to the approved vector store, and are not used as training data.</p></div><div class="info-card"><span class="kicker">PRODUCTION SEAM</span><h3>Replace prototype login</h3><p>Use Helaba SSO/OIDC, directory-backed roles, source-level permissions, and an audit store before deployment.</p></div></div></section>
+    </section>
+  </main>
+  <script type="module" src="/app.js?v=control-plane-20"></script>
+</body>
+</html>

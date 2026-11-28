@@ -1,0 +1,177 @@
+{
+  "schema_version": "2.0",
+  "generated_at": "2026-11-11",
+  "conventions": {
+    "dates": "ISO 8601. Intervalle halboffen: [from, to). 'to' ist der erste Tag, an dem etwas NICHT mehr gilt.",
+    "null_vs_unknown": "null = trifft nicht zu / gibt es nicht. \"UNKNOWN\" = noch nicht ermittelt. Pipeline muss UNKNOWN als Fehler/Warnung behandeln.",
+    "status": "Wird nie gespeichert. status = f(document, edges, applicability, deferred, as_of_date, institution_profile).",
+    "provenance": "Jede Datums- oder Scope-Aussage hat eine 'source' mit doc_id + Seite. Freitext nur in 'note'.",
+    "doc_id": "<family>-<nr>-<jahr> für Rundschreiben, <family>-<nr>-<jahr>-<teil> für Anlagen, sonst <family>-<kennung>."
+  },
+
+  "enums": {
+    "family": ["KWG", "DORA", "MaRisk", "BAIT", "AM"],
+    "kind": ["law", "eu_regulation", "circular", "supervisory_notice", "cover_letter", "change_comparison"],
+    "edge_type": {
+      "supersedes": "A ersetzt B vollständig (B endet am Tag vor A.in_force_from)",
+      "absorbs": "A übernimmt Inhalte von B in den eigenen Text",
+      "narrows_scope_of": "A schränkt den Anwenderkreis von B ein (ab 'effective')",
+      "repeals": "A hebt B auf (ab 'effective')",
+      "legal_basis": "A konkretisiert Gesetz B",
+      "attachment_of": "A ist Anschreiben/Synopse zu B, erbt dessen Gültigkeit, ist nie Regeltext",
+      "compares": "A ist Vergleich zwischen den in 'targets' genannten Fassungen",
+      "implements": "A setzt externe Vorgabe B um"
+    },
+    "institution_profile_flags": {
+      "is_significant_institution": "bedeutendes Institut nach Art. 6 SSM-VO, direkte EZB-Aufsicht",
+      "dora_ict_rm_required": "muss IKT-Risikomanagement nach Art. 5–15 oder Art. 16 DORA betreiben",
+      "is_small_or_very_small": "kleines/sehr kleines Institut i. S. d. Aufsichtsmitteilung 26.11.2024",
+      "npl_ratio_ge_5pct": "NPL-Quote brutto >= 5 % (MaRisk 06/2026 AT 2.1 Tz. 1)"
+    }
+  },
+
+  "documents": [
+    {"doc_id": "KWG-2026-05", "family": "KWG", "kind": "law", "title": "Kreditwesengesetz", "issuer": "Bund",
+     "snapshot_of": "zuletzt geändert durch Art. 9 G v. 12.05.2026 (BGBl. 2026 I Nr. 139)",
+     "in_force_from": null, "in_force_to": null,
+     "note": "Konsolidierte Fassung = Momentaufnahme, keine Versionierung je Paragraph. Für den Prototyp nur §§ 25a–25c, 53 chunken.",
+     "file": {"name": "KWG.pdf", "sha256_16": "fbf337e9267fe23d", "pages": 247, "source_url": "https://www.gesetze-im-internet.de/kredwg/", "retrieved_at": "2026-11-11"},
+     "source": {"doc_id": "KWG-2026-05", "page": 1}},
+
+    {"doc_id": "DORA-2022-2554", "family": "DORA", "kind": "eu_regulation", "title": "Verordnung (EU) 2022/2554 (DORA)", "issuer": "EU",
+     "published": "2022-12-27", "in_force_from": "2025-01-17", "in_force_to": null,
+     "note": "in_force_from = Geltungsbeginn (Art. 64). Inkrafttreten war früher; für den Status zählt der Geltungsbeginn.",
+     "file": {"name": "CELEX_32022R2554_DE_TXT.pdf", "sha256_16": "0eb896db808c049c", "pages": 79, "source_url": "https://eur-lex.europa.eu/eli/reg/2022/2554/oj", "retrieved_at": "2026-11-11"},
+     "source": {"doc_id": "DORA-2022-2554", "page": "UNKNOWN", "ref": "Art. 64"}},
+
+    {"doc_id": "MaRisk-10-2021", "family": "MaRisk", "kind": "circular", "version_seq": 6, "title": "MaRisk – Rundschreiben 10/2021 (BA)", "issuer": "BaFin",
+     "published": "2021-08-16", "in_force_from": "2021-08-16", "in_force_to": "2023-06-29",
+     "file": {"name": "2021-08-16-rundschreiben-data.pdf", "sha256_16": "ff29aa06af89c8b7", "pages": 50, "retrieved_at": "2026-11-11"}},
+
+    {"doc_id": "MaRisk-05-2023", "family": "MaRisk", "kind": "circular", "version_seq": 7, "title": "MaRisk – Rundschreiben 05/2023 (BA)", "issuer": "BaFin",
+     "published": "2023-06-29", "in_force_from": "2023-06-29", "in_force_to": "2024-05-29",
+     "file": {"name": "dl_rs_05_2023_MaRisk_pdf_BA.pdf", "sha256_16": "c6875acd503b51d4", "pages": 55, "retrieved_at": "2026-11-11"}},
+    {"doc_id": "MaRisk-05-2023-AS", "family": "MaRisk", "kind": "cover_letter", "title": "Übersendungsschreiben 7. MaRisk-Novelle", "issuer": "BaFin",
+     "published": "2023-06-29",
+     "file": {"name": "2023-06-29-anschreiben-data.pdf", "sha256_16": "50a70956f9542353", "pages": 19, "retrieved_at": "2026-11-11"}},
+
+    {"doc_id": "MaRisk-06-2024", "family": "MaRisk", "kind": "circular", "version_seq": 8, "title": "MaRisk – Rundschreiben 06/2024 (BA)", "issuer": "BaFin",
+     "published": "2024-05-29", "in_force_from": "2024-05-29", "in_force_to": "2026-06-30",
+     "file": {"name": "2024-05-29-rundschreiben-data.pdf", "sha256_16": "b9bd451554919758", "pages": 56, "retrieved_at": "2026-11-11"}},
+    {"doc_id": "MaRisk-06-2024-AS", "family": "MaRisk", "kind": "cover_letter", "title": "Übersendungsschreiben 8. MaRisk-Novelle", "issuer": "BaFin",
+     "published": "2024-05-29",
+     "note": "Kündigt BAIT-Aufhebung zum 17.01.2025 an. Kam anders (siehe Edge BAIT). Aussage nicht als Fakt ausspielen.",
+     "file": {"name": "2024-05-29-anschreiben-data.pdf", "sha256_16": "81fb12a38b3e99af", "pages": 5, "retrieved_at": "2026-11-11"}},
+
+    {"doc_id": "AM-2024-11-26", "family": "AM", "kind": "supervisory_notice", "title": "Aufsichtsmitteilung: Proportionalität für kleine und sehr kleine Kreditinstitute", "issuer": "BaFin",
+     "published": "2024-11-26", "in_force_from": "2024-11-26", "in_force_to": "2026-06-30",
+     "file": {"name": "dl_2024_11_26_Aufsichtsmitteilung_Proportionalitaet.pdf", "sha256_16": "93d23fc7f2868c7c", "pages": 10, "retrieved_at": "2026-11-11"}},
+
+    {"doc_id": "MaRisk-06-2026", "family": "MaRisk", "kind": "circular", "version_seq": 9, "title": "MaRisk – Rundschreiben 06/2026 (BA)", "issuer": "BaFin",
+     "published": "2026-06-30", "in_force_from": "2026-06-30", "in_force_to": null,
+     "extraction": {"layout": "two_column", "left": "Regeltext (Tz.)", "right": "Erläuterung", "warning": "pdftotext -layout mischt beide Spalten zeilenweise"},
+     "file": {"name": "2026-06-30-rundschreiben-data.pdf", "sha256_16": "ba73e506f372a1de", "pages": 82, "retrieved_at": "2026-11-11"}},
+    {"doc_id": "MaRisk-06-2026-AS", "family": "MaRisk", "kind": "cover_letter", "title": "Übersendungsschreiben 9. MaRisk-Novelle", "issuer": "BaFin",
+     "published": "2026-06-30",
+     "file": {"name": "2026-06-30-anschreiben-data.pdf", "sha256_16": "7d02d26aba4e7f0a", "pages": 2, "retrieved_at": "2026-11-11"}},
+    {"doc_id": "MaRisk-06-2026-SYN", "family": "MaRisk", "kind": "change_comparison", "title": "Änderungsfassung 06/2026 ggü. 06/2024", "issuer": "BaFin",
+     "published": "2026-06-30",
+     "file": {"name": "2026-06-30-aenderungen-data.pdf", "sha256_16": "2ebd619055cc8a63", "pages": 149, "retrieved_at": "2026-11-11"}},
+    {"doc_id": "MaRisk-06-2026-SYN-K", "family": "MaRisk", "kind": "change_comparison", "title": "Änderungsfassung 06/2026 ggü. Konsultation 02/2026", "issuer": "BaFin",
+     "published": "2026-06-30",
+     "file": {"name": "2026-06-30-aenderungen-konsultation-data.pdf", "sha256_16": "cf63dacebb6c3a43", "pages": 84, "retrieved_at": "2026-11-11"}},
+
+    {"doc_id": "BAIT-10-2017", "family": "BAIT", "kind": "circular", "title": "BAIT – Rundschreiben 10/2017 (BA) i. d. F. vom 16.12.2024", "issuer": "BaFin",
+     "published": "2024-12-16", "in_force_from": "2024-12-16", "in_force_to": "2027-01-01",
+     "note": "Ältere BAIT-Fassungen fehlen. in_force_from bezieht sich nur auf diese Fassung.",
+     "file": {"name": "dl_rs_1710_ba_BAIT.pdf", "sha256_16": "7d5d19a3bed9e48a", "pages": 32, "retrieved_at": "2026-11-11"}}
+  ],
+
+  "external_refs": [
+    {"ref_id": "MaRisk-K-02-2026", "title": "Konsultationsentwurf 9. MaRisk-Novelle", "kind": "circular", "is_draft": true, "ingested": false},
+    {"ref_id": "EBA-GL-2022-14", "title": "EBA-Leitlinien IRRBB/CSRBB", "ingested": false},
+    {"ref_id": "EBA-GL-2020-06", "title": "EBA-Leitlinien Kreditvergabe und Überwachung", "ingested": false},
+    {"ref_id": "EBA-GL-2025-04", "title": "EBA-Leitlinien Umwelt-Szenarioanalyse", "ingested": false},
+    {"ref_id": "EBA-GL-IG-K", "title": "EBA-Leitlinien Interne Governance (Konsultationsfassung)", "is_draft": true, "ingested": false},
+    {"ref_id": "SSM-VO-1024-2013", "title": "Verordnung (EU) Nr. 1024/2013 (SSM-Verordnung)", "ingested": false}
+  ],
+
+  "edges": [
+    {"from": "MaRisk-05-2023", "to": "MaRisk-10-2021", "type": "supersedes", "effective": "2023-06-29", "source": {"doc_id": "MaRisk-05-2023-AS", "page": 1}},
+    {"from": "MaRisk-06-2024", "to": "MaRisk-05-2023", "type": "supersedes", "effective": "2024-05-29", "source": {"doc_id": "MaRisk-06-2024-AS", "page": 1}},
+    {"from": "MaRisk-06-2026", "to": "MaRisk-06-2024", "type": "supersedes", "effective": "2026-06-30", "source": {"doc_id": "MaRisk-06-2026-AS", "page": 1}},
+    {"from": "MaRisk-06-2026", "to": "AM-2024-11-26", "type": "absorbs", "effective": "2026-06-30", "source": {"doc_id": "MaRisk-06-2026-AS", "page": 2}},
+    {"from": "DORA-2022-2554", "to": "BAIT-10-2017", "type": "narrows_scope_of", "effective": "2025-01-17", "source": {"doc_id": "BAIT-10-2017", "page": 3, "ref": "Vorbemerkung Tz. 1"}},
+    {"from": "DORA-2022-2554", "to": "BAIT-10-2017", "type": "repeals", "effective": "2027-01-01", "source": {"url": "https://www.bundesbank.de/de/aufgaben/bankenaufsicht/einzelaspekte/risikomanagement/bait/bankaufsichtliche-anforderungen-an-die-it-598580", "note": "Bundesbank: Aufhebung mit Ablauf 31.12.2026. Primärquelle (BaFin-Aufhebungsschreiben) fehlt noch."}},
+    {"from": "MaRisk-06-2026", "to": "KWG-2026-05", "type": "legal_basis", "ref": "§ 25a"},
+    {"from": "BAIT-10-2017", "to": "KWG-2026-05", "type": "legal_basis", "ref": "§§ 25a, 25b"},
+    {"from": "MaRisk-05-2023-AS", "to": "MaRisk-05-2023", "type": "attachment_of"},
+    {"from": "MaRisk-06-2024-AS", "to": "MaRisk-06-2024", "type": "attachment_of"},
+    {"from": "MaRisk-06-2026-AS", "to": "MaRisk-06-2026", "type": "attachment_of"},
+    {"from": "MaRisk-06-2026-SYN", "to": "MaRisk-06-2026", "type": "attachment_of"},
+    {"from": "MaRisk-06-2026-SYN", "to": null, "type": "compares", "targets": ["MaRisk-06-2024", "MaRisk-06-2026"]},
+    {"from": "MaRisk-06-2026-SYN-K", "to": "MaRisk-06-2026", "type": "attachment_of"},
+    {"from": "MaRisk-06-2026-SYN-K", "to": null, "type": "compares", "targets": ["MaRisk-K-02-2026", "MaRisk-06-2026"]},
+    {"from": "MaRisk-05-2023", "to": "EBA-GL-2020-06", "type": "implements", "source": {"doc_id": "MaRisk-05-2023-AS", "page": 2}},
+    {"from": "MaRisk-06-2024", "to": "EBA-GL-2022-14", "type": "implements", "source": {"doc_id": "MaRisk-06-2024-AS", "page": 1}},
+    {"from": "MaRisk-06-2026", "to": "EBA-GL-2025-04", "type": "implements", "source": {"doc_id": "MaRisk-06-2026-AS", "page": 2}},
+    {"from": "MaRisk-06-2026", "to": "EBA-GL-IG-K", "type": "implements", "source": {"doc_id": "MaRisk-06-2026-AS", "page": 2}}
+  ],
+
+  "applicability": [
+    {"doc_id": "MaRisk-06-2026", "excludes_if": {"is_significant_institution": true},
+     "source": {"doc_id": "MaRisk-06-2026", "page": 9, "ref": "AT 2.1 Tz. 1"},
+     "note": "NEU in 06/2026. In 06/2024 AT 2.1 Tz. 1 galt der Text für alle Institute nach § 1 Abs. 1b KWG.",
+     "instead_applies": ["KWG-2026-05 (§ 25a gilt weiter)", "EZB-Aufsichtserwartungen (nicht ingestiert)", "EBA-Leitlinien unmittelbar"],
+     "instead_source": {"doc_id": "MaRisk-06-2024-AS", "page": "1-2", "note": "Für bedeutende Institute finden die EBA-Leitlinien entsprechend der EZB-Verwaltungspraxis unmittelbar Anwendung."}},
+    {"doc_id": "MaRisk-06-2026", "provisions": "NPL-gekennzeichnete Anforderungen", "requires": {"npl_ratio_ge_5pct": true},
+     "source": {"doc_id": "MaRisk-06-2026", "page": 9, "ref": "AT 2.1 Tz. 1"}},
+    {"doc_id": "BAIT-10-2017", "excludes_if": {"dora_ict_rm_required": true}, "from": "2025-01-17",
+     "source": {"doc_id": "BAIT-10-2017", "page": 3, "ref": "Vorbemerkung Tz. 1"}},
+    {"doc_id": "AM-2024-11-26", "requires": {"is_small_or_very_small": true},
+     "source": {"doc_id": "AM-2024-11-26", "page": 1}}
+  ],
+
+  "deferred_requirements": [
+    {"doc_id": "MaRisk-05-2023", "applicable_from": "2024-01-01",
+     "provisions": ["AT 2.2 Tz. 1 Erl.", "AT 4.1 Tz. 1", "AT 4.1 Tz. 2 Erl.", "AT 4.3.3 Tz. 1", "AT 4.3.5", "AT 4.5 Tz. 5", "BTO 1.2 Tz. 4", "BTO 3", "BT 3.1 Tz. 1", "BT 3.2 Tz. 1 Erl."],
+     "also": ["Neuerungen aus EBA-GL-2020-06", "Regelungen für bedeutende Förderbanken"],
+     "provision_ids_refer_to": "MaRisk-05-2023",
+     "source": {"doc_id": "MaRisk-05-2023-AS", "page": "18-19"}},
+    {"doc_id": "MaRisk-06-2024", "applicable_from": "2025-01-01",
+     "provisions": ["BTR 5"], "also": ["alle neuen Anforderungen mit Bezug zu Kreditspreadrisiken"],
+     "note": "Text: 'zum 31.12.2024 vollständig umzusetzen' → als applicable_from 2025-01-01 normalisiert. Bitte fachlich bestätigen.",
+     "provision_ids_refer_to": "MaRisk-06-2024",
+     "source": {"doc_id": "MaRisk-06-2024-AS", "page": 4}},
+    {"doc_id": "MaRisk-06-2026", "applicable_from": "2027-01-01",
+     "provisions": "UNKNOWN",
+     "note": "Anschreiben nennt nur 'zusätzliche Anforderungen in Einzelfällen', keine Liste. Muss aus MaRisk-06-2026-SYN abgeleitet und fachlich bestätigt werden.",
+     "source": {"doc_id": "MaRisk-06-2026-AS", "page": 2}},
+    {"doc_id": "MaRisk-06-2026", "applicable_from": "2027-01-01",
+     "provisions": ["aus AM-2024-11-26 übernommene Hinweise, soweit Institut dokumentiert abweichend ausgelegt hat"],
+     "source": {"doc_id": "MaRisk-06-2026-AS", "page": 2}}
+  ],
+
+  "interpretation_notes": [
+    {"doc_id": "MaRisk-06-2026", "note": "Gestrichene Erläuterungen früherer Fassungen sind nicht mehr Text, darauf beruhende Lösungen werden aber weiter anerkannt. Alte Erläuterungen = 'historisch, als Auslegungshilfe zulässig', nicht 'veraltet'.",
+     "source": {"doc_id": "MaRisk-06-2026-AS", "page": 2}}
+  ],
+
+  "example_profiles": {
+    "_comment": "Demo-Profile für den Prototyp. Gehören in Produktion in eine eigene Konfiguration, nicht ins Dokument-Manifest.",
+    "sparkasse_lsi": {"is_significant_institution": false, "dora_ict_rm_required": true, "is_small_or_very_small": false, "npl_ratio_ge_5pct": false},
+    "kleine_bank_sncI": {"is_significant_institution": false, "dora_ict_rm_required": true, "is_small_or_very_small": true, "npl_ratio_ge_5pct": false},
+    "helaba": {"is_significant_institution": "ANNAHME: true – bestätigen (EZB-Liste beaufsichtigter Institute)", "dora_ict_rm_required": true, "is_small_or_very_small": false, "npl_ratio_ge_5pct": "UNKNOWN"}
+  },
+
+  "open_questions": [
+    {"id": "Q1", "question": "Wie geht Helaba (inkl. LBS) intern mit MaRisk 06/2026 um, nachdem AT 2.1 Tz. 1 bedeutende Institute ausnimmt? Weiterhin freiwillig als Rahmenwerk?", "owner": "Helaba-Ansprechpartner", "blocks": "nur Pitch-Formulierung, nicht die Pipeline"},
+    {"id": "Q2", "question": "Ist Frankfurter Sparkasse als Teil der bedeutenden Helaba-Gruppe direkt EZB-beaufsichtigt?", "owner": "Helaba-Ansprechpartner", "blocks": "nur Demo-Profil"},
+    {"id": "Q3", "question": "Welche konkreten Anforderungen fallen unter die Übergangsfrist bis 01.01.2027?", "owner": "Fachexperte MaRisk", "blocks": "deferred_requirements MaRisk-06-2026 (UNKNOWN)"}
+  ],
+
+  "verification": {
+    "_comment": "Pro doc_id ausfüllen, bevor Daten in Produktion gehen.",
+    "template": {"verified_by": null, "verified_at": null, "checked_fields": []}
+  }
+}
