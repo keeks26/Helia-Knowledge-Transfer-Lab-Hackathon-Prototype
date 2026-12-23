@@ -4,6 +4,16 @@
 
 Helia captures what experienced banking experts know before they leave, checks it against the regulation (MaRisk), and turns it into training that colleagues can use straight away: chat answers, slide decks, podcasts, quizzes, scenarios, and games.
 
+## Screenshots
+
+**Expert interview:** the interviewer asks follow-ups while the judge, extractor and coverage panels update.
+
+![Expert interview with judge, extractor and coverage panels](docs/screenshots/expert-interview.jpg)
+
+| Learning studio: request a deck | Learning studio: generated slides with sources |
+|---|---|
+| ![Requesting a slide deck in the learning studio](docs/screenshots/learning-studio-request.jpg) | ![Generated slide with expert citations and speaker notes](docs/screenshots/learning-studio-slides.jpg) |
+
 ## The problem
 
 LBS and Helaba run on expert knowledge: tariffs and contract generations, legal and supervisory rules, funding programmes, and years of special cases. Much of it is scattered across manuals, circulars, PDFs, and e-mails, and a large part exists only in people's heads. When experts retire, it leaves with them. Classic training takes weeks to produce and is often outdated by the time it ships.
